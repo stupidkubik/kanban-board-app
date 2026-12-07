@@ -26,6 +26,13 @@ updates:
       development-minor-patch:
         dependency-type: development
         update-types: [minor, patch]
+      # These security updates have independent transitive constraints.
+      tar-security:
+        applies-to: security-updates
+        patterns: ["tar"]
+      minimatch-security:
+        applies-to: security-updates
+        patterns: ["minimatch"]
     ignore:
       # Admin 14 needs its own verified Vercel preview migration (AGENTS.md).
       - dependency-name: firebase-admin

@@ -4,17 +4,20 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 5 * * *"
 
 permissions:
   contents: read
 
 # Superseded pull request runs are cancelled; every commit on main is verified.
 concurrency:
-  group: quality-${{ github.workflow }}-${{ github.ref }}
+  group: quality-${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quality:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # The build inlines the public Firebase web config; any non-empty values work.
@@ -50,7 +53,7 @@ jobs:
       - name: Build
         run: npm run build
 
-  # Separate job so a dependency advisory never hides a broken build.
+  # Check for new npm advisories even when the default branch has no new commits.
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 5
