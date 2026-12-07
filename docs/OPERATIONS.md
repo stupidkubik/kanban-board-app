@@ -126,6 +126,19 @@ Dependabot (`.github/dependabot.yml`) раз в неделю открывает 
 `react`, `vitest`, `firebase` и minor/patch для production/development; мажоры
 `typescript` ≥7, `eslint` и `@types/node` игнорируются. Overrides он не обновляет.
 
+Для security updates у `tar` и `minimatch` свои группы, чтобы каждое исправление
+проверялось отдельно. На текущих версиях Firebase CLI обновление `tar` до
+7.5.24 закрывает часть алертов, для остальных нужна поддержка `tar` 8 у
+родительских пакетов. Для `minimatch` проверяйте все установленные версии
+командой `npm ls minimatch`: обновление ветки 11.x не закрывает алерт в 9.x,
+которую использует `glob` 10. Когда Dependabot отклоняет обновление, причина
+видна в журнале запуска на вкладке Actions.
+
+Проверка `audit` запускает `npm audit --omit=dev --audit-level=high` на PR,
+на каждом push в `main` и ежедневно на основной ветке. Расписание помогает
+заметить новые advisories npm до следующего PR, в том числе когда GitHub ещё
+не создал алерт Dependabot.
+
 Будущее обновление Firebase Admin 14.x выполнять отдельной миграцией: отдельный
 commit, clean install, полный gate, preview, проверка session/protected API и
 runtime logs. Не объединять его с обновлением Next.js.
