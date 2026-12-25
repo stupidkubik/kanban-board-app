@@ -35,13 +35,13 @@
     "@reduxjs/toolkit": "^2.16.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "firebase": "^13.4.0",
+    "firebase": "^13.5.1",
     "firebase-admin": "^13.10.0",
-    "next": "^16.5.1",
-    "radix-ui": "^1.8.1",
+    "next": "^16.5.3",
+    "radix-ui": "^1.9.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-redux": "^9.3.1"
+    "react-redux": "^9.3.2"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",
